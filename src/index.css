@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-secondary antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold text-secondary;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white border border-slate-100 shadow-sm transition-all duration-300;
+  }
+  
+  .glass-card {
+    @apply glass rounded-3xl p-8 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-bold py-4 px-8 rounded-full transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-primary/20;
+  }
+
+  .btn-outline {
+    @apply border-2 border-secondary text-secondary hover:bg-secondary hover:text-white font-bold py-4 px-8 rounded-full transition-all duration-300 flex items-center justify-center gap-2;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 transition-all duration-200 hover:bg-white/50 hover:text-primary;
+  }
+
+  .nav-link-active {
+    @apply bg-white shadow-sm text-primary font-semibold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300;
+}
